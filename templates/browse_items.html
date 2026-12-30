@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Browse Items{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">CAMPUS LISTINGS</div><h1>Browse items</h1><p class="muted">Search recent lost and found reports.</p></div>
+<form class="search-bar" method="GET">
+  <input name="q" value="{{ q }}" placeholder="Search item, category or location...">
+  <select name="type"><option value="">All reports</option><option value="Lost" {% if item_type=='Lost' %}selected{% endif %}>Lost</option><option value="Found" {% if item_type=='Found' %}selected{% endif %}>Found</option></select>
+  <button class="btn" type="submit">Search</button>
+</form>
+{% if items %}<div class="item-grid">{% for item in items %}{% include "_item_card.html" %}{% endfor %}</div>{% else %}<div class="empty-state"><h3>No matching items</h3><p>Try another keyword or report an item.</p></div>{% endif %}
+{% endblock %}

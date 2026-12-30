@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">ACCOUNT SETTINGS</div><h1>My profile</h1><p class="muted">View and update your student details.</p></div>
+<form class="form-card narrow" method="POST">
+  <div class="avatar">{{ user.name[:1]|upper }}</div>
+  <label>Full name</label><input name="name" value="{{ user.name }}" required>
+  <label>Email address</label><input value="{{ user.email }}" disabled>
+  <label>Member since</label><input value="{{ user.created_at }}" disabled>
+  <button class="btn" type="submit">Save changes</button>
+</form>
+{% endblock %}

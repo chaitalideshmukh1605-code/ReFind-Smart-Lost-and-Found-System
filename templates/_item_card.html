@@ -1,0 +1,10 @@
+<article class="item-card">
+  {% if item.image_filename %}<img class="item-photo" src="{{ url_for('static', filename='uploads/' ~ item.image_filename) }}" alt="Item photo">{% else %}<div class="item-placeholder">⌑</div>{% endif %}
+  <div class="item-card-body">
+    <div class="tag-row"><span class="tag {{ item.item_type|lower }}">{{ item.item_type }}</span><span class="category">{{ item.category }}</span></div>
+    <h3><a href="{{ url_for('item_detail', item_id=item.id) }}">{{ item.title }}</a></h3>
+    <p class="muted clamp">{{ item.description }}</p>
+    <div class="item-meta">⌖ {{ item.location }}</div>
+    <div class="card-bottom"><small>By {{ item.reporter if item.reporter is defined else 'You' }}</small><a href="{{ url_for('item_detail', item_id=item.id) }}">Details →</a></div>
+  </div>
+</article>

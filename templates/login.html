@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-card">
+    <div class="eyebrow">YOUR CAMPUS, CONNECTED</div>
+    <h1>Welcome back</h1>
+    <p class="muted">Sign in to find what matters.</p>
+    <form method="POST">
+      <label>Email address</label>
+      <input type="email" name="email" placeholder="you@example.com" required>
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter your password" required>
+      <button class="btn full" type="submit">Login</button>
+    </form>
+    <p class="auth-switch">New to ReFind? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </div>
+  <div class="auth-side">
+    <div class="big-mark">ReFind</div>
+    <h2>Lost something on campus?</h2>
+    <p>ReFind helps students report, discover and reunite with lost belongings.</p>
+    <div class="side-points"><span>✓ Report lost items</span><span>✓ Share found items</span><span>✓ Search campus reports</span></div>
+  </div>
+</section>
+{% endblock %}

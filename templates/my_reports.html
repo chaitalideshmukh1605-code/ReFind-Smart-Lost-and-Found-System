@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}My Reports{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">YOUR ACTIVITY</div><h1>My reports</h1><p class="muted">Manage the items you have submitted.</p></div>
+{% if items %}
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Type</th><th>Date</th><th>Status</th><th>Update</th></tr></thead><tbody>
+{% for item in items %}<tr><td><a href="{{ url_for('item_detail', item_id=item.id) }}"><strong>{{ item.title }}</strong></a><small>{{ item.category }}</small></td><td><span class="tag {{ item.item_type|lower }}">{{ item.item_type }}</span></td><td>{{ item.item_date }}</td><td>{{ item.status }}</td><td><form method="POST" action="{{ url_for('update_status', item_id=item.id) }}" class="inline-form"><select name="status"><option {% if item.status=='Open' %}selected{% endif %}>Open</option><option {% if item.status=='Resolved' %}selected{% endif %}>Resolved</option></select><button class="btn btn-small">Save</button></form></td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty-state"><h3>You haven't submitted any reports</h3><p>Your lost and found reports will appear here.</p><a class="btn" href="{{ url_for('report_lost') }}">Create a report</a></div>{% endif %}
+{% endblock %}

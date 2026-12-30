@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ReFind{% endblock %} | ReFind</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('home') if session.get('user_id') else url_for('login') }}">ReFind<span>.</span></a>
+  {% if session.get('user_id') %}
+  <nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('browse_items') }}">Browse Items</a>
+    <a href="{{ url_for('report_lost') }}">Report Lost</a>
+    <a href="{{ url_for('report_found') }}">Report Found</a>
+    <a href="{{ url_for('my_reports') }}">My Reports</a>
+    <a href="{{ url_for('profile') }}">Profile</a>
+    <a class="nav-logout" href="{{ url_for('logout') }}">Logout</a>
+  </nav>
+  {% endif %}
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>ReFind · Smart Student Lost and Found System</footer>
+</body>
+</html>

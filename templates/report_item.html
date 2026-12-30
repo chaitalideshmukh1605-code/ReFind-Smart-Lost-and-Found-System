@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Report {{ item_type }} Item{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">CAMPUS ITEM REPORT</div><h1>Report a {{ item_type|lower }} item</h1><p class="muted">Share clear details so other students can help.</p></div>
+<form class="form-card" method="POST" enctype="multipart/form-data">
+  <div class="form-grid">
+    <div class="field full-field"><label>Item name *</label><input name="title" placeholder="e.g. Black water bottle" required></div>
+    <div class="field"><label>Category *</label><select name="category" required><option value="">Choose category</option>{% for c in ['Electronics','Books & Notes','ID Cards','Bags','Keys','Clothing','Accessories','Other'] %}<option>{{ c }}</option>{% endfor %}</select></div>
+    <div class="field"><label>Date {{ 'lost' if item_type == 'Lost' else 'found' }} *</label><input type="date" name="item_date" required></div>
+    <div class="field full-field"><label>Location *</label><input name="location" placeholder="e.g. Library, Block A, Canteen" required></div>
+    <div class="field full-field"><label>Description *</label><textarea name="description" rows="4" placeholder="Describe the item, colour, brand or identifying features..." required></textarea></div>
+    <div class="field"><label>Contact information *</label><input name="contact" placeholder="Email or phone number" required></div>
+    <div class="field"><label>Item photo (optional)</label><input type="file" name="image" accept=".png,.jpg,.jpeg,.gif,.webp"></div>
+  </div>
+  <div class="form-actions"><a class="btn btn-light" href="{{ url_for('home') }}">Cancel</a><button class="btn" type="submit">Submit report</button></div>
+</form>
+{% endblock %}
